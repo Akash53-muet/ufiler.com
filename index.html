@@ -3,11 +3,3438 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>UFiler — Pakistan Tax & Filer Services</title>
+
+    <meta
+        name="description"
+        content="UFiler provides professional tax filing, NTN registration, FBR services, filer status assistance, sales tax, business registration and tax consultation services in Pakistan."
+    >
+
+    <style>
+        /* =========================================================
+           UFILER - COMPLETE SINGLE FILE WEBSITE
+           HTML + CSS + JAVASCRIPT
+           ========================================================= */
+
+        :root {
+            --primary: #0b63ce;
+            --primary-dark: #084b9c;
+            --secondary: #00a878;
+            --dark: #0b1728;
+            --dark-2: #12243a;
+            --text: #172033;
+            --muted: #687386;
+            --light: #f5f8fc;
+            --white: #ffffff;
+            --border: #e5eaf1;
+            --success: #12a66a;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --shadow: 0 15px 45px rgba(14, 37, 65, 0.10);
+            --shadow-lg: 0 25px 70px rgba(14, 37, 65, 0.16);
+            --radius: 18px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Arial,
+                sans-serif;
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        .section {
+            padding: 95px 0;
+        }
+
+        .section-header {
+            max-width: 700px;
+            margin: 0 auto 55px;
+            text-align: center;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 13px;
+        }
+
+        .section-tag::before {
+            content: "";
+            width: 25px;
+            height: 3px;
+            border-radius: 5px;
+            background: var(--secondary);
+        }
+
+        .section-title {
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.12;
+            color: var(--dark);
+            margin-bottom: 17px;
+            letter-spacing: -1px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        /* =========================================================
+           BUTTONS
+           ========================================================= */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 21px;
+            border-radius: 10px;
+            font-weight: 750;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(11, 99, 206, .25);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(0, 168, 120, .25);
+        }
+
+        .btn-outline {
+            border-color: var(--border);
+            color: var(--dark);
+            background: white;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-large {
+            padding: 15px 25px;
+        }
+
+        /* =========================================================
+           TOP BAR
+           ========================================================= */
+
+        .topbar {
+            background: var(--dark);
+            color: rgba(255,255,255,.85);
+            font-size: 13px;
+        }
+
+        .topbar-inner {s
+            min-height: 38px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .topbar-left,
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .topbar a:hover {
+            color: white;
+        }
+
+        /* =========================================================
+           HEADER
+           ========================================================= */
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,.96);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 900;
+            font-size: 25px;
+            color: var(--dark);
+            letter-spacing: -1px;
+        }
+
+        .logo-mark {
+            width: 39px;
+            height: 39px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-weight: 900;
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--secondary)
+            );
+            box-shadow: 0 8px 20px rgba(11,99,206,.22);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 700;
+            color: #465165;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 0;
+            background: transparent;
+            font-size: 27px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* =========================================================
+           HERO
+           ========================================================= */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 85% 15%, rgba(0,168,120,.12), transparent 30%),
+                radial-gradient(circle at 15% 50%, rgba(11,99,206,.12), transparent 32%),
+                linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+            padding: 90px 0 80px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            border: 70px solid rgba(11,99,206,.035);
+            right: -190px;
+            top: 40px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 70px;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 13px;
+            border-radius: 50px;
+            background: #e9f4ff;
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 5vw, 67px);
+            line-height: 1.03;
+            letter-spacing: -2.5px;
+            color: var(--dark);
+            margin-bottom: 23px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero-text {
+            color: var(--muted);
+            font-size: 18px;
+            max-width: 620px;
+            margin-bottom: 29px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .trust-row {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #596579;
+            font-weight: 700;
+        }
+
+        .trust-icon {
+            color: var(--success);
+            font-size: 18px;
+        }
+
+        .hero-card {
+            position: relative;
+            background: white;
+            border-radius: 25px;
+            padding: 27px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+        }
+
+        .hero-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .hero-card-title {
+            font-weight: 850;
+            color: var(--dark);
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--success);
+            background: #e9f9f1;
+        }
+
+        .status::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--success);
+        }
+
+        .tax-summary {
+            border-radius: 16px;
+            padding: 22px;
+            color: white;
+            background:
+                linear-gradient(
+                    135deg,
+                    #0757ba,
+                    #0b79e8
+                );
+            margin-bottom: 18px;
+        }
+
+        .tax-summary small {
+            opacity: .8;
+        }
+
+        .tax-summary h3 {
+            font-size: 32px;
+            margin: 5px 0 14px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid rgba(255,255,255,.18);
+            padding-top: 12px;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        .dashboard-list {
+            display: grid;
+            gap: 11px;
+        }
+
+        .dashboard-item {
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dashboard-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: #eef6ff;
+            color: var(--primary);
+        }
+
+        .dashboard-item strong {
+            font-size: 13px;
+            display: block;
+        }
+
+        .dashboard-item span {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* =========================================================
+           STATS
+           ========================================================= */
+
+        .stats {
+            background: var(--dark);
+            color: white;
+            padding: 34px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .stat {
+            text-align: center;
+            padding: 8px 20px;
+            border-right: 1px solid rgba(255,255,255,.1);
+        }
+
+        .stat:last-child {
+            border-right: 0;
+        }
+
+        .stat-number {
+            font-size: 34px;
+            font-weight: 900;
+            color: white;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #9caac0;
+        }
+
+        /* =========================================================
+           SERVICES
+           ========================================================= */
+
+        .services {
+            background: #fff;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .service-card {
+            position: relative;
+            padding: 29px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: white;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            box-shadow: var(--shadow);
+            border-color: #d6e6fa;
+        }
+
+        .service-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            background: #eaf4ff;
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .service-card:nth-child(2) .service-icon,
+        .service-card:nth-child(5) .service-icon {
+            color: var(--secondary);
+            background: #e8faf4;
+        }
+
+        .service-card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .service-link {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        /* =========================================================
+           FEATURE / ABOUT
+           ========================================================= */
+
+        .feature-section {
+            background: var(--light);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .feature-visual {
+            position: relative;
+            min-height: 480px;
+        }
+
+        .visual-main {
+            width: 85%;
+            height: 430px;
+            border-radius: 25px;
+            background:
+                linear-gradient(
+                    145deg,
+                    #0b63ce,
+                    #063f87
+                );
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .visual-main::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 65px solid rgba(255,255,255,.08);
+            right: -100px;
+            top: -80px;
+        }
+
+        .visual-main::after {
+            content: "₨";
+            position: absolute;
+            color: rgba(255,255,255,.07);
+            font-size: 250px;
+            font-weight: 900;
+            right: 25px;
+            bottom: -55px;
+        }
+
+        .visual-content {
+            position: absolute;
+            inset: 35px;
+            color: white;
+        }
+
+        .visual-content h3 {
+            font-size: 29px;
+            max-width: 300px;
+            line-height: 1.2;
+        }
+
+        .visual-checks {
+            margin-top: 35px;
+            display: grid;
+            gap: 15px;
+        }
+
+        .visual-check {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            border-radius: 17px;
+            box-shadow: var(--shadow-lg);
+            padding: 20px;
+            bottom: 25px;
+            right: 0;
+            width: 220px;
+        }
+
+        .floating-card-icon {
+            font-size: 28px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .floating-card strong {
+            display: block;
+            color: var(--dark);
+        }
+
+        .floating-card span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .feature-content .section-tag {
+            margin-bottom: 10px;
+        }
+
+        .feature-content .section-title {
+            margin-bottom: 18px;
+        }
+
+        .feature-content > p {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        .check-list {
+            display: grid;
+            gap: 13px;
+            margin-bottom: 28px;
+        }
+
+        .check-list li {
+            list-style: none;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: #485468;
+        }
+
+        .check-list li::before {
+            content: "✓";
+            width: 21px;
+            height: 21px;
+            flex: 0 0 21px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #e8faf4;
+            color: var(--success);
+            font-weight: 900;
+            font-size: 12px;
+        }
+
+        /* =========================================================
+           PROCESS
+           ========================================================= */
+
+        .process {
+            background: white;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .process-card {
+            position: relative;
+            text-align: center;
+            padding: 28px 20px;
+        }
+
+        .process-number {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 20px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: white;
+            font-weight: 900;
+            background: var(--primary);
+            box-shadow: 0 10px 25px rgba(11,99,206,.2);
+        }
+
+        .process-card:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: 29px;
+            left: calc(50% + 45px);
+            width: calc(100% - 90px);
+            height: 2px;
+            border-top: 2px dashed #cbd7e7;
+        }
+
+        .process-card h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .process-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* =========================================================
+           TAX CALCULATOR
+           ========================================================= */
+
+        .calculator-section {
+            background: var(--dark);
+            color: white;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .calculator-section .section-title {
+            color: white;
+        }
+
+        .calculator-section .section-description {
+            color: #9eacc1;
+        }
+
+        .calculator-points {
+            margin-top: 25px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .calculator-points div {
+            display: flex;
+            gap: 9px;
+            align-items: center;
+            color: #c6d1e0;
+            font-size: 14px;
+        }
+
+        .calculator-box {
+            background: white;
+            color: var(--text);
+            padding: 30px;
+            border-radius: 22px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .calculator-box h3 {
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 750;
+            color: #435065;
+            margin-bottom: 7px;
+        }
+
+        .form-control {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 13px;
+            outline: none;
+            background: white;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(11,99,206,.08);
+        }
+
+        .calculator-result {
+            margin-top: 20px;
+            border-radius: 13px;
+            padding: 18px;
+            background: #eff7ff;
+        }
+
+        .result-label {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .result-value {
+            font-size: 30px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .result-note {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        /* =========================================================
+           PRICING
+           ========================================================= */
+
+        .pricing {
+            background: var(--light);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .price-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .price-card.featured {
+            border: 2px solid var(--primary);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+        }
+
+        .popular {
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 5px 13px;
+            border-radius: 50px;
+        }
+
+        .price-card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 37px;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .price small {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .price-description {
+            color: var(--muted);
+            font-size: 13px;
+            min-height: 42px;
+            margin-bottom: 22px;
+        }
+
+        .price-list {
+            list-style: none;
+            display: grid;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .price-list li {
+            display: flex;
+            gap: 9px;
+            font-size: 13px;
+            color: #4e5a6d;
+        }
+
+        .price-list li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: 900;
+        }
+
+        .price-card .btn {
+            width: 100%;
+        }
+
+        /* =========================================================
+           WHY US
+           ========================================================= */
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .why-card {
+            padding: 30px;
+            background: white;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+        }
+
+        .why-card-icon {
+            font-size: 29px;
+            margin-bottom: 18px;
+        }
+
+        .why-card h3 {
+            font-size: 18px;
+            margin-bottom: 9px;
+        }
+
+        .why-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* =========================================================
+           FAQ
+           ========================================================= */
+
+        .faq {
+            background: var(--light);
+        }
+
+        .faq-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .faq-item {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            border: 0;
+            background: white;
+            padding: 19px 21px;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            font-weight: 800;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        .faq-question span:last-child {
+            font-size: 20px;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .35s ease;
+        }
+
+        .faq-answer p {
+            padding: 0 21px 20px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .faq-item.active .faq-question span:last-child {
+            transform: rotate(45deg);
+        }
+
+        /* =========================================================
+           CTA
+           ========================================================= */
+
+        .cta {
+            padding: 80px 0;
+        }
+
+        .cta-box {
+            border-radius: 25px;
+            padding: 55px;
+            color: white;
+            background:
+                radial-gradient(circle at 85% 15%, rgba(255,255,255,.12), transparent 28%),
+                linear-gradient(135deg, #0756b5, #063b79);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .cta-box h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+
+        .cta-box p {
+            color: #cbd9ec;
+            max-width: 600px;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .cta-actions .btn-outline {
+            background: white;
+            color: var(--primary);
+            border-color: white;
+        }
+
+        /* =========================================================
+           CONTACT
+           ========================================================= */
+
+        .contact {
+            background: var(--light);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: grid;
+            gap: 18px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            flex: 0 0 45px;
+            display: grid;
+            place-items: center;
+            background: #eaf4ff;
+            color: var(--primary);
+            border-radius: 12px;
+            font-size: 19px;
+        }
+
+        .contact-item h4 {
+            margin-bottom: 3px;
+        }
+
+        .contact-item p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        textarea.form-control {
+            min-height: 125px;
+            resize: vertical;
+        }
+
+        /* =========================================================
+           FOOTER
+           ========================================================= */
+
+        footer {
+            background: #071323;
+            color: white;
+            padding: 65px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.3fr repeat(3, 1fr);
+            gap: 40px;
+            padding-bottom: 45px;
+        }
+
+        .footer-brand p {
+            color: #8997aa;
+            font-size: 13px;
+            max-width: 320px;
+            margin: 15px 0 20px;
+        }
+
+        .footer-logo {
+            color: white;
+        }
+
+        .footer-links h4 {
+            font-size: 14px;
+            margin-bottom: 17px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: grid;
+            gap: 9px;
+        }
+
+        .footer-links li {
+            color: #8997aa;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .socials {
+            display: flex;
+            gap: 8px;
+        }
+
+        .social {
+            width: 35px;
+            height: 35px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 9px;
+            color: #b9c4d3;
+            font-size: 13px;
+            transition: var(--transition);
+        }
+
+        .social:hover {
+            color: white;
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .footer-bottom {
+            padding-top: 22px;
+            border-top: 1px solid rgba(255,255,255,.09);
+            color: #718095;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* =========================================================
+           WHATSAPP
+           ========================================================= */
+
+        .whatsapp {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 999;
+            width: 57px;
+            height: 57px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #25d366;
+            color: white;
+            font-size: 27px;
+            box-shadow: 0 10px 30px rgba(37,211,102,.35);
+            transition: var(--transition);
+        }
+
+        .whatsapp:hover {
+            transform: scale(1.08);
+        }
+
+        /* =========================================================
+           TOAST
+           ========================================================= */
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            top: 90px;
+            z-index: 2000;
+            max-width: 340px;
+            background: var(--dark);
+            color: white;
+            padding: 15px 18px;
+            border-radius: 11px;
+            box-shadow: var(--shadow-lg);
+            transform: translateX(150%);
+            transition: .35s ease;
+            font-size: 13px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* =========================================================
+           RESPONSIVE
+           ========================================================= */
+
+        @media (max-width: 1000px) {
+            .nav-links {
+                gap: 15px;
+            }
+
+            .hero-grid,
+            .feature-grid,
+            .calculator-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-grid {
+                gap: 45px;
+            }
+
+            .hero-card {
+                max-width: 650px;
+                margin: auto;
+                width: 100%;
+            }
+
+            .feature-visual {
+                max-width: 600px;
+                margin: auto;
+                width: 100%;
+            }
+
+            .calculator-box {
+                max-width: 650px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .topbar-right {
+                display: none;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 76px;
+                left: 0;
+                right: 0;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                background: white;
+                border-bottom: 1px solid var(--border);
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li a {
+                display: block;
+                padding: 14px 20px;
+            }
+
+            .nav-actions {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stat:nth-child(2) {
+                border-right: 0;
+            }
+
+            .stat {
+                padding: 16px 10px;
+            }
+
+            .services-grid,
+            .pricing-grid,
+            .why-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .process-card:not(:last-child)::after {
+                display: none;
+            }
+
+            .cta-box {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 35px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .container {
+                width: min(100% - 28px, 1180px);
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+
+            .topbar-left {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .hero {
+                padding: 65px 0;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+                letter-spacing: -1.5px;
+            }
+
+            .hero-text {
+                font-size: 16px;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .trust-row {
+                display: grid;
+                gap: 10px;
+            }
+
+            .services-grid,
+            .pricing-grid,
+            .why-grid,
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .price-card.featured {
+                transform: none;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stat-number {
+                font-size: 27px;
+            }
+
+            .feature-visual {
+                min-height: 400px;
+            }
+
+            .visual-main {
+                width: 100%;
+                height: 370px;
+            }
+
+            .floating-card {
+                right: 8px;
+                bottom: 5px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 20px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+
+            .cta-box {
+                padding: 28px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>hi therehoware you
-        
-    </h1>
+
+    <!-- =========================================================
+         TOP BAR
+         ========================================================= -->
+
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <div class="topbar-left">
+                <span>🇵🇰 Pakistan Tax & Filer Services</span>
+                <a href="#contact">Need Help?</a>
+            </div>
+
+            <div class="topbar-right">
+                <span>Mon - Sat: 11:00 AM - 5:00 PM</span>
+                <a href="tel:+923001234567">📞 +92 316 9845287</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =========================================================
+         HEADER
+         ========================================================= -->
+
+    <header class="header">
+        <div class="container navbar">
+
+            <a href="#" class="logo">
+                <div class="logo-mark">U</div>
+                <span>Filer</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#process">How It Works</a></li>
+                <li><a href="#pricing">Packages</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="#calculator" class="btn btn-outline">
+                    Tax Calculator
+                </a>
+
+                <a href="#contact" class="btn btn-primary">
+                    Get Started
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- =========================================================
+         HERO
+         ========================================================= -->
+
+    <main id="home">
+
+        <section class="hero">
+            <div class="container hero-grid">
+
+                <div>
+
+                    <div class="hero-badge">
+                        <!-- ✓ Simple • Secure • Professional -->
+                    </div>
+
+                    <h1>
+                        Your Trusted
+                        <span>Tax & Filer</span>
+                        Partner
+                    </h1>
+
+                    <p class="hero-text">
+                        Make your tax journey simple. UFiler helps individuals,
+                        freelancers and businesses with tax filing, NTN
+                        registration, filer status, sales tax and professional
+                        tax guidance.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary btn-large">
+                          Book a consult
+                        </a>
+
+                        <a href="#services" class="btn btn-outline btn-large">
+                            Services
+                        </a>
+                    </div>
+
+                    <div class="trust-row">
+                        <div class="trust-item">
+                            <span class="trust-icon">✓</span>
+                            Easy Process
+                        </div>
+
+                        <div class="trust-item">
+                            <span class="trust-icon">✓</span>
+                            Secure Handling
+                        </div>
+
+                        <div class="trust-item">
+                            <span class="trust-icon">✓</span>
+                            Professional Support
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="hero-card">
+
+                    <div class="hero-card-top">
+                        <div class="hero-card-title">
+                            Tax Dashboard
+                        </div>
+
+                        <div class="status">
+                            Ready
+                        </div>
+                    </div>
+
+                    <div class="tax-summary">
+
+                        <small>Tax Filing Assistance</small>
+
+                        <h3>₨ 25,000</h3>
+
+                        <div class="summary-row">
+                            <span>Annual Income</span>
+                            <strong>Example</strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Return Status</span>
+                            <strong>Pending Review</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-list">
+
+                        <div class="dashboard-item">
+                            <div class="dashboard-icon">📄</div>
+
+                            <div>
+                                <strong>Income Tax Return</strong>
+                                <span>Prepare & file your return</span>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-item">
+                            <div class="dashboard-icon">🪪</div>
+
+                            <div>
+                                <strong>NTN Registration</strong>
+                                <span>Registration assistance</span>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-item">
+                            <div class="dashboard-icon">✓</div>
+
+                            <div>
+                                <strong>Filer Status</strong>
+                                <span>Check your active status</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =====================================================
+             STATS
+             ===================================================== -->
+
+        <section class="stats">
+            <div class="container stats-grid">
+
+                <div class="stat">
+                    <div class="stat-number" data-count="5000">0+</div>
+                    <div class="stat-label">Tax Clients Served</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-number" data-count="3500">0+</div>
+                    <div class="stat-label">Returns Assisted</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-number" data-count="98">0%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-number" data-count="7">0+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =====================================================
+             SERVICES
+             ===================================================== -->
+
+        <section class="section services" id="services">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <div class="section-tag">
+                        Our Services
+                    </div>
+
+                    <h2 class="section-title">
+                        Complete Tax Solutions Under One Roof
+                    </h2>
+
+                    <p class="section-description">
+                        From getting your NTN to managing annual tax returns,
+                        UFiler provides a range of tax-related services for
+                        individuals and businesses.
+                    </p>
+
+                </div>
+
+
+                <div class="services-grid">
+
+                    <article class="service-card">
+                        <div class="service-icon">📄</div>
+
+                        <h3>Income Tax Return Filing</h3>
+
+                        <p>
+                            Get assistance preparing and submitting your annual
+                            income tax return with the information required for
+                            your tax profile.
+                        </p>
+
+                        <a href="#contact" class="service-link">
+                            Request Service →
+                        </a>
+                    </article>
+
+
+                    <article class="service-card">
+                        <div class="service-icon">🪪</div>
+
+                        <h3>NTN Registration</h3>
+
+                        <p>
+                            Assistance with obtaining and managing your
+                            National Tax Number for individuals and businesses.
+                        </p>
+
+                        <a href="#contact" class="service-link">
+                            Request Service →
+                        </a>
+                    </article>
+
+
+                    <article class="service-card">
+                        <div class="service-icon">✓</div>
+
+                        <h3>Filer / ATL Assistance</h3>
+
+                        <p>
+                            Get help understanding your filer status and the
+                            steps involved in becoming or remaining an active
+                            taxpayer.
+                        </p>
+
+                        <a href="#contact" class="service-link">
+                            Request Service →
+                        </a>
+                    </article>
+
+
+                    <article class="service-card">
+                        <div class="service-icon">🏢</div>
+
+                        <h3>Business Tax Services</h3>
+
+                        <p>
+                            Tax documentation and compliance assistance for
+                            companies, partnerships, startups and businesses.
+                        </p>
+
+                        <a href="#contact" class="service-link">
+                            Request Service →
+                        </a>
+                    </article>
+
+
+                    <article class="service-card">
+                        <div class="service-icon">💳</div>
+
+                        <h3>Sales Tax Services</h3>
+
+                        <p>
+                            Support for businesses dealing with sales tax
+                            registration, documentation and return-related
+                            requirements.
+                        </p>
+
+                        <a href="#contact" class="service-link">
+                            Request Service →
+                        </a>
+                    </article>
+
+
+                    <article class="service-card">
+                        <div class="service-icon">💡</div>
+
+                        <h3>Tax Consultation</h3>
+
+                        <p>
+                            Discuss your tax situation with a professional and
+                            understand the appropriate next steps for your
+                            circumstances.
+                        </p>
+
+                        <a href="#contact" class="service-link">
+                            Book Consultation →
+                        </a>
+                    </article>
+
+
+                    <article class="service-card">
+                        <div class="service-icon">💼</div>
+
+                        <h3>Freelancer Tax Services</h3>
+
+                        <p>
+                            Tax assistance for freelancers, remote workers,
+                            digital professionals and online service providers.
+                        </p>
+
+                        <a href="#contact" class="service-link">
+                            Request Service →
+                        </a>
+                    </article>
+
+
+                    <article class="service-card">
+                        <div class="service-icon">🌐</div>
+
+                        <h3>Overseas Pakistani Tax Support</h3>
+
+                        <p>
+                            Tax documentation and consultation support for
+                            Pakistanis living and working abroad.
+                        </p>
+
+                        <a href="#contact" class="service-link">
+                            Request Service →
+                        </a>
+                    </article>
+
+
+                    <article class="service-card">
+                        <div class="service-icon">📊</div>
+
+                        <h3>Tax Planning</h3>
+
+                        <p>
+                            Understand your tax position and plan your
+                            documentation and financial activities more
+                            effectively.
+                        </p>
+
+                        <a href="#contact" class="service-link">
+                            Talk to an Expert →
+                        </a>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =====================================================
+             ABOUT / FEATURE
+             ===================================================== -->
+
+        <section class="section feature-section">
+
+            <div class="container feature-grid">
+
+                <div class="feature-visual">
+
+                    <div class="visual-main">
+
+                        <div class="visual-content">
+
+                            <div class="section-tag" style="color:#9bdcff;">
+                                Why UFiler
+                            </div>
+
+                            <h3>
+                                Tax services designed around your needs.
+                            </h3>
+
+                            <div class="visual-checks">
+
+                                <div class="visual-check">
+                                    ✓ Clear documentation
+                                </div>
+
+                                <div class="visual-check">
+                                    ✓ Simple communication
+                                </div>
+
+                                <div class="visual-check">
+                                    ✓ Digital-first process
+                                </div>
+
+                                <div class="visual-check">
+                                    ✓ Professional guidance
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="floating-card">
+
+                        <div class="floating-card-icon">
+                            🔐
+                        </div>
+
+                        <strong>
+                            Your information matters
+                        </strong>
+
+                        <span>
+                            We design our process with privacy and
+                            responsible document handling in mind.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="feature-content">
+
+                    <div class="section-tag">
+                        About UFiler
+                    </div>
+
+                    <h2 class="section-title">
+                        Tax Doesn't Have To Be Complicated
+                    </h2>
+
+                    <p>
+                        UFiler is designed to make tax-related processes easier
+                        to understand and manage. Whether you are filing your
+                        first return, registering for an NTN or managing tax
+                        requirements for a business, our goal is to simplify
+                        the process.
+                    </p>
+
+                    <ul class="check-list">
+
+                        <li>
+                            Easy-to-understand tax guidance
+                        </li>
+
+                        <li>
+                            Assistance with tax documentation
+                        </li>
+
+                        <li>
+                            Individual and business tax support
+                        </li>
+
+                        <li>
+                            Digital communication and document collection
+                        </li>
+
+                        <li>
+                            Dedicated support throughout the process
+                        </li>
+
+                    </ul>
+
+                    <a href="#contact" class="btn btn-primary">
+                        Talk To UFiler →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             PROCESS
+             ===================================================== -->
+
+        <section class="section process" id="process">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <div class="section-tag">
+                        Simple Process
+                    </div>
+
+                    <h2 class="section-title">
+                        Get Your Tax Work Started In 4 Steps
+                    </h2>
+
+                    <p class="section-description">
+                        Our process is designed to make your tax service
+                        request straightforward.
+                    </p>
+
+                </div>
+
+
+                <div class="process-grid">
+
+                    <div class="process-card">
+
+                        <div class="process-number">
+                            01
+                        </div>
+
+                        <h3>Choose Service</h3>
+
+                        <p>
+                            Select the tax service that matches your needs.
+                        </p>
+
+                    </div>
+
+
+                    <div class="process-card">
+
+                        <div class="process-number">
+                            02
+                        </div>
+
+                        <h3>Share Details</h3>
+
+                        <p>
+                            Provide the basic information and documents
+                            required for your case.
+                        </p>
+
+                    </div>
+
+
+                    <div class="process-card">
+
+                        <div class="process-number">
+                            03
+                        </div>
+
+                        <h3>Review</h3>
+
+                        <p>
+                            Your information is reviewed and the next steps
+                            are explained.
+                        </p>
+
+                    </div>
+
+
+                    <div class="process-card">
+
+                        <div class="process-number">
+                            04
+                        </div>
+
+                        <h3>Complete</h3>
+
+                        <p>
+                            Your requested tax service is processed according
+                            to the applicable requirements.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =====================================================
+             CALCULATOR
+             ===================================================== -->
+
+        <section class="section calculator-section" id="calculator">
+
+            <div class="container calculator-grid">
+
+                <div>
+
+                    <div class="section-tag" style="color:#73dcb9;">
+                        Tax Calculator
+                    </div>
+
+                    <h2 class="section-title">
+                        Get A Quick Income Overview
+                    </h2>
+
+                    <p class="section-description">
+                        Use this simple calculator to estimate an amount based
+                        on the information you enter. It is a demonstration
+                        tool and should not be treated as an official tax
+                        assessment.
+                    </p>
+
+                    <div class="calculator-points">
+
+                        <div>
+                            ✓ Quick calculation
+                        </div>
+
+                        <div>
+                            ✓ Easy to understand
+                        </div>
+
+                        <div>
+                            ✓ Useful for preliminary planning
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="calculator-box">
+
+                    <h3>
+                        Income Calculator
+                    </h3>
+
+                    <div class="form-group">
+
+                        <label>
+                            Annual Income (PKR)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="annualIncome"
+                            class="form-control"
+                            placeholder="e.g. 1200000"
+                            min="0"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Estimated Deductible Amount (PKR)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="deductions"
+                            class="form-control"
+                            placeholder="e.g. 100000"
+                            min="0"
+                        >
+
+                    </div>
+
+                    <button
+                        class="btn btn-primary"
+                        style="width:100%;"
+                        id="calculateBtn"
+                    >
+                        Calculate Overview
+                    </button>
+
+
+                    <div class="calculator-result">
+
+                        <div class="result-label">
+                            Estimated Taxable Income
+                        </div>
+
+                        <div
+                            class="result-value"
+                            id="taxableIncome"
+                        >
+                            ₨ 0
+                        </div>
+
+                        <div class="result-note">
+                            This is a basic calculation only and is not an
+                            official tax liability calculation.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             PRICING
+             ===================================================== -->
+
+        <section class="section pricing" id="pricing">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <div class="section-tag">
+                        Packages
+                    </div>
+
+                    <h2 class="section-title">
+                        Simple Service Packages
+                    </h2>
+
+                    <p class="section-description">
+                        Example packages you can customize according to your
+                        actual UFiler pricing structure.
+                    </p>
+
+                </div>
+
+
+                <div class="pricing-grid">
+
+                    <div class="price-card">
+
+                        <h3>Basic</h3>
+
+                        <div class="price">
+                            ₨ 2,999
+                            <small>/ service</small>
+                        </div>
+
+                        <p class="price-description">
+                            For individuals who need basic tax assistance.
+                        </p>
+
+                        <ul class="price-list">
+
+                            <li>
+                                Basic tax consultation
+                            </li>
+
+                            <li>
+                                Document checklist
+                            </li>
+
+                            <li>
+                                Basic filing assistance
+                            </li>
+
+                            <li>
+                                Support via WhatsApp
+                            </li>
+
+                        </ul>
+
+                        <a href="#contact" class="btn btn-outline">
+                            Choose Basic
+                        </a>
+
+                    </div>
+
+
+                    <div class="price-card featured">
+
+                        <div class="popular">
+                            MOST POPULAR
+                        </div>
+
+                        <h3>Professional</h3>
+
+                        <div class="price">
+                            ₨ 5,999
+                            <small>/ service</small>
+                        </div>
+
+                        <p class="price-description">
+                            A complete option for individuals and freelancers.
+                        </p>
+
+                        <ul class="price-list">
+
+                            <li>
+                                Tax return assistance
+                            </li>
+
+                            <li>
+                                NTN / profile assistance
+                            </li>
+
+                            <li>
+                                Filer status guidance
+                            </li>
+
+                            <li>
+                                Document review
+                            </li>
+
+                            <li>
+                                Priority support
+                            </li>
+
+                        </ul>
+
+                        <a href="#contact" class="btn btn-primary">
+                            Choose Professional
+                        </a>
+
+                    </div>
+
+
+                    <div class="price-card">
+
+                        <h3>Business</h3>
+
+                        <div class="price">
+                            Custom
+                            <small>pricing</small>
+                        </div>
+
+                        <p class="price-description">
+                            Tax support for companies and growing businesses.
+                        </p>
+
+                        <ul class="price-list">
+
+                            <li>
+                                Business tax consultation
+                            </li>
+
+                            <li>
+                                Tax compliance assistance
+                            </li>
+
+                            <li>
+                                Sales tax support
+                            </li>
+
+                            <li>
+                                Business documentation
+                            </li>
+
+                            <li>
+                                Dedicated support
+                            </li>
+
+                        </ul>
+
+                        <a href="#contact" class="btn btn-outline">
+                            Contact Us
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             WHY US
+             ===================================================== -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <div class="section-tag">
+                        Why Choose Us
+                    </div>
+
+                    <h2 class="section-title">
+                        Built Around Convenience & Clarity
+                    </h2>
+
+                    <p class="section-description">
+                        Tax services should be understandable, organized and
+                        accessible.
+                    </p>
+
+                </div>
+
+
+                <div class="why-grid">
+
+                    <div class="why-card">
+                        <div class="why-card-icon">⚡</div>
+
+                        <h3>Fast Process</h3>
+
+                        <p>
+                            Reduce unnecessary back-and-forth with an organized
+                            digital process.
+                        </p>
+                    </div>
+
+
+                    <div class="why-card">
+                        <div class="why-card-icon">🔒</div>
+
+                        <h3>Privacy Focused</h3>
+
+                        <p>
+                            Your financial information should be handled with
+                            care and appropriate security practices.
+                        </p>
+                    </div>
+
+
+                    <div class="why-card">
+                        <div class="why-card-icon">👨‍💼</div>
+
+                        <h3>Professional Support</h3>
+
+                        <p>
+                            Get assistance understanding your requirements and
+                            preparing your information.
+                        </p>
+                    </div>
+
+
+                    <div class="why-card">
+                        <div class="why-card-icon">📱</div>
+
+                        <h3>Digital Communication</h3>
+
+                        <p>
+                            Communicate through convenient digital channels
+                            instead of unnecessary office visits.
+                        </p>
+                    </div>
+
+
+                    <div class="why-card">
+                        <div class="why-card-icon">📋</div>
+
+                        <h3>Clear Documentation</h3>
+
+                        <p>
+                            Know what information and documents may be needed
+                            for your selected service.
+                        </p>
+                    </div>
+
+
+                    <div class="why-card">
+                        <div class="why-card-icon">💬</div>
+
+                        <h3>Human Assistance</h3>
+
+                        <p>
+                            Have a clear channel to ask questions about your
+                            tax-related service.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =====================================================
+             FAQ
+             ===================================================== -->
+
+        <section class="section faq" id="faq">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <div class="section-tag">
+                        FAQ
+                    </div>
+
+                    <h2 class="section-title">
+                        Frequently Asked Questions
+                    </h2>
+
+                    <p class="section-description">
+                        Some common questions about tax and filer services.
+                    </p>
+
+                </div>
+
+
+                <div class="faq-container">
+
+                    <div class="faq-item">
+
+                        <button class="faq-question">
+                            <span>
+                                What is an NTN?
+                            </span>
+
+                            <span>+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <p>
+                                NTN stands for National Tax Number. It is
+                                associated with a taxpayer's registration and
+                                tax profile. The exact requirements depend on
+                                the taxpayer and applicable rules.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="faq-item">
+
+                        <button class="faq-question">
+                            <span>
+                                What does being a filer mean?
+                            </span>
+
+                            <span>+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <p>
+                                In Pakistan, the term filer is commonly used
+                                for taxpayers whose relevant tax status appears
+                                on the applicable active taxpayer records.
+                                Requirements and consequences can change, so
+                                current official rules should be checked.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="faq-item">
+
+                        <button class="faq-question">
+                            <span>
+                                Can UFiler help me file my return?
+                            </span>
+
+                            <span>+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <p>
+                                UFiler can be presented as a tax-service
+                                provider that assists clients with preparing
+                                information and completing tax-related filing
+                                processes, subject to the actual services and
+                                professional credentials of the business.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="faq-item">
+
+                        <button class="faq-question">
+                            <span>
+                                Do freelancers need tax assistance?
+                            </span>
+
+                            <span>+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <p>
+                                Freelancers may have tax registration,
+                                reporting and documentation considerations
+                                depending on their circumstances. A tax
+                                professional can review the specific situation.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="faq-item">
+
+                        <button class="faq-question">
+                            <span>
+                                Can businesses use UFiler?
+                            </span>
+
+                            <span>+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <p>
+                                Yes. The website includes services designed
+                                for businesses, including tax consultation,
+                                compliance support and sales-tax-related
+                                services.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             CTA
+             ===================================================== -->
+
+        <section class="cta">
+
+            <div class="container">
+
+                <div class="cta-box">
+
+                    <div>
+
+                        <h2>
+                            Ready to Get Your Tax Matters Organized?
+                        </h2>
+
+                        <p>
+                            Tell us what you need and our team can guide you
+                            toward the appropriate service.
+                        </p>
+
+                    </div>
+
+                    <div class="cta-actions">
+
+                        <a
+                            href="https://wa.me/923001234567"
+                            class="btn btn-secondary"
+                            target="_blank"
+                        >
+                            WhatsApp Us
+                        </a>
+
+                        <a
+                            href="#contact"
+                            class="btn btn-outline"
+                        >
+                            Contact UFiler
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             CONTACT
+             ===================================================== -->
+
+        <section class="section contact" id="contact">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <div class="section-tag">
+                        Contact
+                    </div>
+
+                    <h2 class="section-title">
+                        Let's Discuss Your Tax Needs
+                    </h2>
+
+                    <p class="section-description">
+                        Submit the form and your team can contact the client.
+                    </p>
+
+                </div>
+
+
+                <div class="contact-grid">
+
+                    <div class="contact-info">
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">
+                                📞
+                            </div>
+
+                            <div>
+                                <h4>Phone</h4>
+                                <p>
+                                    +92 316 8945287
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">
+                                💬
+                            </div>
+
+                            <div>
+                                <h4>WhatsApp</h4>
+                                <p>
+                                    Chat with UFiler support
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">
+                                ✉️
+                            </div>
+
+                            <div>
+                                <h4>Email</h4>
+                                <p>
+                                    info@ufiler.pk
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">
+                                📍
+                            </div>
+
+                            <div>
+                                <h4>Office</h4>
+                                <p>
+                                    112, First Flloor, Progressive Plaza, Beaumont Road, Karachi Sindh
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <form class="contact-form" id="contactForm">
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label>
+                                    Full Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    name="name"
+                                    placeholder="Your name"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Phone Number
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    class="form-control"
+                                    name="phone"
+                                    placeholder="+92..."
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label>
+                                    Email
+                                </label>
+
+                                <input
+                                    type="email"
+                                    class="form-control"
+                                    name="email"
+                                    placeholder="you@example.com"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Service
+                                </label>
+
+                                <select
+                                    class="form-control"
+                                    name="service"
+                                >
+
+                                    <option>
+                                        Select a service
+                                    </option>
+
+                                    <option>
+                                        Income Tax Return
+                                    </option>
+
+                                    <option>
+                                        NTN Registration
+                                    </option>
+
+                                    <option>
+                                        Filer / ATL Assistance
+                                    </option>
+
+                                    <option>
+                                        Business Tax Services
+                                    </option>
+
+                                    <option>
+                                        Sales Tax Services
+                                    </option>
+
+                                    <option>
+                                        Freelancer Tax Services
+                                    </option>
+
+                                    <option>
+                                        Tax Consultation
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Message
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                name="message"
+                                placeholder="Tell us what you need help with..."
+                            ></textarea>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+                            Submit Request →
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+
+                    <a href="#" class="logo footer-logo">
+                        <div class="logo-mark">U</div>
+                        <span>Filer</span>
+                    </a>
+
+                    <p>
+                        A modern tax and filer service website for individuals,
+                        freelancers and businesses in Pakistan.
+                    </p>
+
+                    <div class="socials">
+
+                        <!-- WhatsApp -->
+<a href="https://wa.me/923168945287" class="social" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+    ✆
+</a>
+
+<!-- Website -->
+<a href="https://www.u-filer.com" class="social" target="_blank" rel="noopener noreferrer" aria-label="Website">
+    🌐
+</a>
+
+<!-- Email / Gmail -->
+<a href="mailto:info@u-filer.com" class="social" aria-label="Email">
+    ✉
+</a>
+
+
+                    </div>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h4>
+                        Services
+                    </h4>
+
+                    <ul>
+
+                        <li>
+                            <a href="#services">
+                                Tax Filing
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#services">
+                                NTN Registration
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#services">
+                                Filer Services
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#services">
+                                Sales Tax
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h4>
+                        Company
+                    </h4>
+
+                    <ul>
+
+                        <li>
+                            <a href="#home">
+                                About UFiler
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#process">
+                                How It Works
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#pricing">
+                                Packages
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#contact">
+                                Contact
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h4>
+                        Support
+                    </h4>
+
+                    <ul>
+
+                        <li>
+                            <a href="#faq">
+                                FAQs
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#calculator">
+                                Tax Calculator
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Privacy Policy
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Terms & Conditions
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <span>
+                    © 2026 UFiler | Maintained & Developed by Akash P. Akhani
+                </span>
+
+                <span>
+                    roviding Genuine & Reliable Tax and Filer Services in Pakistan.
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================================
+         WHATSAPP FLOATING BUTTON
+         ========================================================= -->
+
+    <a
+        href="https://wa.me/923001234567"
+        target="_blank"
+        class="whatsapp"
+        aria-label="Chat on WhatsApp"
+    >
+        ☎
+    </a>
+
+
+    <!-- =========================================================
+         TOAST
+         ========================================================= -->
+
+    <div class="toast" id="toast"></div>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+         ========================================================= -->
+
+    <script>
+
+        /* =========================================================
+           MOBILE NAVIGATION
+           ========================================================= */
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+
+            menuToggle.textContent =
+                navLinks.classList.contains("active")
+                    ? "✕"
+                    : "☰";
+        });
+
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("active");
+
+                menuToggle.textContent = "☰";
+
+            });
+
+        });
+
+
+        /* =========================================================
+           FAQ ACCORDION
+           ========================================================= */
+
+        const faqItems =
+            document.querySelectorAll(".faq-item");
+
+        faqItems.forEach(item => {
+
+            const question =
+                item.querySelector(".faq-question");
+
+            question.addEventListener("click", () => {
+
+                faqItems.forEach(otherItem => {
+
+                    if (otherItem !== item) {
+                        otherItem.classList.remove("active");
+
+                        const answer =
+                            otherItem.querySelector(".faq-answer");
+
+                        answer.style.maxHeight = null;
+                    }
+
+                });
+
+
+                item.classList.toggle("active");
+
+                const answer =
+                    item.querySelector(".faq-answer");
+
+                if (item.classList.contains("active")) {
+                    answer.style.maxHeight =
+                        answer.scrollHeight + "px";
+                } else {
+                    answer.style.maxHeight = null;
+                }
+
+            });
+
+        });
+
+
+        /* =========================================================
+           SIMPLE CALCULATOR
+           ========================================================= */
+
+        const annualIncome =
+            document.getElementById("annualIncome");
+
+        const deductions =
+            document.getElementById("deductions");
+
+        const calculateBtn =
+            document.getElementById("calculateBtn");
+
+        const taxableIncome =
+            document.getElementById("taxableIncome");
+
+
+        calculateBtn.addEventListener("click", () => {
+
+            const income =
+                Number(annualIncome.value) || 0;
+
+            const deduction =
+                Number(deductions.value) || 0;
+
+            const result =
+                Math.max(0, income - deduction);
+
+            taxableIncome.textContent =
+                "₨ " +
+                result.toLocaleString("en-PK");
+
+        });
+
+
+        /* =========================================================
+           NUMBER COUNTER
+           ========================================================= */
+
+        const counters =
+            document.querySelectorAll("[data-count]");
+
+        let countersStarted = false;
+
+
+        function startCounters() {
+
+            if (countersStarted) return;
+
+            countersStarted = true;
+
+            counters.forEach(counter => {
+
+                const target =
+                    Number(counter.dataset.count);
+
+                let current = 0;
+
+                const increment =
+                    Math.max(1, Math.ceil(target / 70));
+
+                const timer =
+                    setInterval(() => {
+
+                        current += increment;
+
+                        if (current >= target) {
+
+                            current = target;
+
+                            clearInterval(timer);
+
+                        }
+
+                        const suffix =
+                            counter.textContent.includes("%")
+                                ? "%"
+                                : "+";
+
+                        counter.textContent =
+                            current.toLocaleString() +
+                            suffix;
+
+                    }, 25);
+
+            });
+
+        }
+
+
+        const statsSection =
+            document.querySelector(".stats");
+
+
+        const observer =
+            new IntersectionObserver(
+                entries => {
+
+                    if (entries[0].isIntersecting) {
+                        startCounters();
+                    }
+
+                },
+                {
+                    threshold: .3
+                }
+            );
+
+
+        observer.observe(statsSection);
+
+
+        /* =========================================================
+           CONTACT FORM
+           ========================================================= */
+
+        const contactForm =
+            document.getElementById("contactForm");
+
+        const toast =
+            document.getElementById("toast");
+
+
+        function showToast(message) {
+
+            toast.textContent = message;
+
+            toast.classList.add("show");
+
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 4000);
+
+        }
+
+
+        contactForm.addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            const formData =
+                new FormData(contactForm);
+
+            const name =
+                formData.get("name");
+
+            showToast(
+                `Thank you ${name || "there"}! Your request has been received.`
+            );
+
+            contactForm.reset();
+
+        });
+
+
+        /* =========================================================
+           SMOOTH SCROLL
+           ========================================================= */
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+
+            anchor.addEventListener("click", function(event) {
+
+                const target =
+                    document.querySelector(this.getAttribute("href"));
+
+                if (!target) return;
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            });
+
+        });
+
+
+        /* =========================================================
+           HEADER SHADOW ON SCROLL
+           ========================================================= */
+
+        const header =
+            document.querySelector(".header");
+
+        window.addEventListener("scroll", () => {
+
+            if (window.scrollY > 20) {
+
+                header.style.boxShadow =
+                    "0 8px 30px rgba(14,37,65,.08)";
+
+            } else {
+
+                header.style.boxShadow = "none";
+
+            }
+
+        });
+
+    </script>
+
 </body>
 </html>
